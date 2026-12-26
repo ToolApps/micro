@@ -429,6 +429,34 @@
 }
 	</style>
 
+<!-- Meta Pixel (mismo pixel de ToolApp; los eventos de Micro llevan content_ids=micro) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1651470940117162');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Micro intermedia sin dolor',content_ids:['micro'],content_type:'product',value:12000,currency:'CLP'});
+(function(){
+  // Pasa el origen del anuncio (utm_content) al checkout de Hotmart como src, para verlo en el reporte de ventas
+  var q=new URLSearchParams(location.search), src=q.get('utm_content')||q.get('utm_source');
+  document.addEventListener('DOMContentLoaded',function(){
+    if(!src)return;
+    document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){
+      try{var u=new URL(a.href); if(!u.searchParams.get('src')){u.searchParams.set('src',src); a.href=u.toString();}}catch(e){}
+    });
+  });
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest&&ev.target.closest('a[href*="pay.hotmart.com"]');
+    if(!a)return;
+    try{fbq('track','InitiateCheckout',{content_name:'Micro intermedia sin dolor',content_ids:['micro'],content_type:'product',value:12000,currency:'CLP'});}catch(e){}
+  },true);
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1651470940117162&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
